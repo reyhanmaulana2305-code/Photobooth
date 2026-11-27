@@ -1,0 +1,1999 @@
+/* =========================================================
+   SNAPMOMENT PHOTO BOOTH
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+:root {
+
+    --ink: #292529;
+
+    --muted: #958b91;
+
+    --paper: #fffdfd;
+
+    --soft: #f7f0f3;
+
+    --pink: #df809f;
+
+    --pink-dark: #c96385;
+
+    --line: #ece2e7;
+
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        #f4edef;
+
+    color: var(--ink);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+}
+
+
+/* =========================================================
+   APP
+   ========================================================= */
+
+.app {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+}
+
+
+.screen {
+
+    width: 100%;
+
+    max-width: 920px;
+
+}
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+/* =========================================================
+   COMMON
+   ========================================================= */
+
+.eyebrow {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2.4px;
+
+    color: var(--pink-dark);
+
+    margin-bottom: 7px;
+
+}
+
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+button:focus-visible {
+
+    outline:
+        3px solid
+        rgba(223, 128, 159, .3);
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   HOME
+   ========================================================= */
+
+.home-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 610px;
+
+    padding: 36px 44px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    background: var(--paper);
+
+    border-radius: 31px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(73, 50, 60, .11);
+
+}
+
+
+/* DECORATIVE SHAPE */
+
+.home-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 410px;
+
+    height: 410px;
+
+    right: -190px;
+
+    top: -200px;
+
+    border-radius: 50%;
+
+    background:
+        #f9dfe8;
+
+}
+
+
+.home-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+
+    height: 170px;
+
+    left: -100px;
+
+    bottom: -90px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        #efd7df;
+
+}
+
+
+/* BRAND */
+
+.brand {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+
+.brand-logo {
+
+    width: 41px;
+
+    height: 41px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--ink);
+
+    color: white;
+
+    border-radius: 13px;
+
+}
+
+
+.brand-logo svg {
+
+    width: 22px;
+
+    height: 22px;
+
+}
+
+
+.brand strong {
+
+    display: block;
+
+    font-size: 15px;
+
+}
+
+
+.brand span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 7px;
+
+    letter-spacing: 2px;
+
+    color: var(--muted);
+
+}
+
+
+/* HOME CONTENT */
+
+.home-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 590px;
+
+}
+
+
+.home-decoration {
+
+    position: relative;
+
+    width: 72px;
+
+    height: 72px;
+
+    margin-bottom: 23px;
+
+}
+
+
+.deco-circle {
+
+    position: absolute;
+
+    width: 58px;
+
+    height: 58px;
+
+    left: 3px;
+
+    top: 3px;
+
+    border-radius: 19px;
+
+    background:
+        #fff0f4;
+
+}
+
+
+.deco-star {
+
+    position: absolute;
+
+    right: 0;
+
+    top: -5px;
+
+    color: var(--pink);
+
+    font-size: 19px;
+
+}
+
+
+.mini-camera {
+
+    position: absolute;
+
+    left: 18px;
+
+    top: 19px;
+
+    width: 28px;
+
+    height: 28px;
+
+    color: var(--pink-dark);
+
+}
+
+
+.home-content h1 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-weight: 400;
+
+    font-size:
+        clamp(43px, 6vw, 67px);
+
+    line-height: .98;
+
+    letter-spacing: -2.5px;
+
+    margin-bottom: 24px;
+
+}
+
+
+.home-content h1 em {
+
+    color: var(--pink-dark);
+
+    font-style: italic;
+
+}
+
+
+.home-description {
+
+    max-width: 460px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    margin-bottom: 28px;
+
+}
+
+
+/* =========================================================
+   MAIN BUTTON
+   ========================================================= */
+
+.main-btn {
+
+    min-height: 51px;
+
+    padding:
+        0 18px 0 21px;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 38px;
+
+    background: var(--ink);
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        background .2s ease;
+
+}
+
+
+.main-btn:hover {
+
+    background: #171417;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.main-btn b {
+
+    font-size: 19px;
+
+    font-weight: 400;
+
+}
+
+
+.full-btn {
+
+    width: 100%;
+
+}
+
+
+/* FOOTER */
+
+.home-footer {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    color: #b0a5ab;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.home-footer i {
+
+    width: 3px;
+
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #d7cbd0;
+
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-btn {
+
+    flex: 0 0 auto;
+
+    width: 43px;
+
+    height: 43px;
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: var(--ink);
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+
+.back-btn:hover {
+
+    background: var(--soft);
+
+}
+
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+.selection-card {
+
+    padding: 36px;
+
+    background: var(--paper);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(73, 50, 60, .11);
+
+}
+
+
+.page-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.page-heading h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 33px;
+
+    font-weight: 400;
+
+}
+
+
+.section-description {
+
+    margin:
+        11px 0 27px 57px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   FRAME GRID
+   ========================================================= */
+
+.frame-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.frame-card {
+
+    padding: 7px;
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius: 17px;
+
+    background: white;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        border .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.frame-card:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.frame-card.selected {
+
+    border:
+        2px solid
+        var(--pink);
+
+    box-shadow:
+        0 8px 25px
+        rgba(223, 128, 159, .12);
+
+}
+
+
+.frame-card > span {
+
+    display: block;
+
+    padding:
+        10px 5px 5px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   FRAME PREVIEWS
+   ========================================================= */
+
+.frame-preview {
+
+    position: relative;
+
+    height: 185px;
+
+    overflow: hidden;
+
+    border-radius: 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+/* ---------------------------------------------------------
+   SWEET
+   --------------------------------------------------------- */
+
+.sweet-preview {
+
+    background: #fff0f4;
+
+    border:
+        9px solid
+        #e990ad;
+
+}
+
+
+.sweet-preview::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 8px;
+
+    border:
+        1px solid
+        rgba(217, 102, 138, .35);
+
+}
+
+
+.preview-sparkle {
+
+    position: absolute;
+
+    color: #d9668a;
+
+    font-size: 24px;
+
+}
+
+
+.preview-sparkle.top {
+
+    top: 7px;
+
+    left: 9px;
+
+}
+
+
+.preview-sparkle.bottom {
+
+    right: 9px;
+
+    bottom: 7px;
+
+}
+
+
+.preview-title {
+
+    font-family:
+        Georgia,
+        serif;
+
+    letter-spacing: 2px;
+
+    font-size: 11px;
+
+}
+
+
+.preview-line {
+
+    position: absolute;
+
+    bottom: 16px;
+
+    width: 65px;
+
+    height: 1px;
+
+    background:
+        #d9668a;
+
+}
+
+
+/* ---------------------------------------------------------
+   FLOWER
+   --------------------------------------------------------- */
+
+.flower-preview {
+
+    background: #fff8df;
+
+    border:
+        9px solid
+        #e6c363;
+
+}
+
+
+.flower {
+
+    position: absolute;
+
+    color: #c69c32;
+
+    font-size: 27px;
+
+}
+
+
+.flower-a {
+
+    left: 8px;
+
+    top: 6px;
+
+}
+
+
+.flower-b {
+
+    right: 8px;
+
+    top: 8px;
+
+}
+
+
+.flower-c {
+
+    left: 47%;
+
+    bottom: 7px;
+
+}
+
+
+.flower-preview .preview-title {
+
+    color: #92752c;
+
+}
+
+
+/* ---------------------------------------------------------
+   BUNNY
+   --------------------------------------------------------- */
+
+.bunny-preview {
+
+    background: #f3edff;
+
+    border:
+        9px solid
+        #aa8cda;
+
+}
+
+
+.bunny-ear {
+
+    position: absolute;
+
+    width: 29px;
+
+    height: 53px;
+
+    top: 5px;
+
+    border:
+        3px solid
+        #aa8cda;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    background:
+        #e7dcfa;
+
+}
+
+
+.ear-left {
+
+    left: 24px;
+
+    transform:
+        rotate(-14deg);
+
+}
+
+
+.ear-right {
+
+    right: 24px;
+
+    transform:
+        rotate(14deg);
+
+}
+
+
+.bunny-face {
+
+    position: absolute;
+
+    top: 11px;
+
+    font-size: 13px;
+
+    color: #8060b5;
+
+}
+
+
+.bunny-preview .preview-title {
+
+    position: absolute;
+
+    bottom: 15px;
+
+    color: #7856b8;
+
+    font-family:
+        Georgia,
+        serif;
+
+}
+
+
+/* ---------------------------------------------------------
+   KAWAII
+   --------------------------------------------------------- */
+
+.kawaii-preview {
+
+    background: #eaf8ff;
+
+    border:
+        9px solid
+        #79c3de;
+
+}
+
+
+.shape {
+
+    position: absolute;
+
+    color: #55a9c8;
+
+    font-size: 24px;
+
+}
+
+
+.s1 {
+
+    top: 8px;
+
+    left: 10px;
+
+}
+
+
+.s2 {
+
+    top: 10px;
+
+    right: 12px;
+
+}
+
+
+.s3 {
+
+    bottom: 9px;
+
+    left: 15px;
+
+}
+
+
+.s4 {
+
+    bottom: 8px;
+
+    right: 12px;
+
+}
+
+
+.kawaii-preview .preview-title {
+
+    color: #4e9db9;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* ---------------------------------------------------------
+   LOVE
+   --------------------------------------------------------- */
+
+.love-preview {
+
+    background: #fff1f2;
+
+    border:
+        9px solid
+        #df8b96;
+
+}
+
+
+.love-heart {
+
+    position: absolute;
+
+    color: #d96e7c;
+
+    font-size: 25px;
+
+}
+
+
+.h1 {
+
+    left: 10px;
+
+    top: 8px;
+
+}
+
+
+.h2 {
+
+    right: 11px;
+
+    top: 9px;
+
+}
+
+
+.h3 {
+
+    left: 48%;
+
+    bottom: 8px;
+
+}
+
+
+.love-preview .preview-title {
+
+    color: #c96170;
+
+    font-family:
+        Georgia,
+        serif;
+
+}
+
+
+/* ---------------------------------------------------------
+   MINIMAL
+   --------------------------------------------------------- */
+
+.minimal-preview {
+
+    background: #f2f0ec;
+
+    border:
+        9px solid
+        #292629;
+
+}
+
+
+.minimal-inner {
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        1px solid
+        #292629;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    padding-bottom: 12px;
+
+}
+
+
+.minimal-inner span {
+
+    background: #f2f0ec;
+
+    padding:
+        0 10px;
+
+    font-size: 8px;
+
+    letter-spacing: 4px;
+
+}
+
+
+/* =========================================================
+   CAMERA
+   ========================================================= */
+
+.camera-card {
+
+    padding: 24px;
+
+    background: var(--paper);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(73, 50, 60, .11);
+
+}
+
+
+.camera-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.camera-header h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 28px;
+
+    font-weight: 400;
+
+}
+
+
+.counter {
+
+    margin-left: auto;
+
+    padding:
+        8px 13px;
+
+    border-radius: 30px;
+
+    background: var(--soft);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   CAMERA WRAPPER
+   ========================================================= */
+
+.camera-wrapper {
+
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    border-radius: 20px;
+
+    background: #151316;
+
+}
+
+
+#video {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transform:
+        scaleX(-1);
+
+}
+
+
+/* =========================================================
+   CAMERA FRAME
+   ========================================================= */
+
+.camera-frame {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+}
+
+
+/* FRAME BORDER */
+
+.camera-frame.sweet {
+
+    border:
+        14px solid
+        #e990ad;
+
+}
+
+
+.camera-frame.flower {
+
+    border:
+        14px solid
+        #e6c363;
+
+}
+
+
+.camera-frame.bunny {
+
+    border:
+        14px solid
+        #aa8cda;
+
+}
+
+
+.camera-frame.kawaii {
+
+    border:
+        14px solid
+        #79c3de;
+
+}
+
+
+.camera-frame.love {
+
+    border:
+        14px solid
+        #df8b96;
+
+}
+
+
+.camera-frame.minimal {
+
+    border:
+        10px solid
+        #292629;
+
+}
+
+
+/* INNER FRAME */
+
+.camera-frame::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.65);
+
+}
+
+
+/* FRAME TOP */
+
+.camera-frame-top {
+
+    position: absolute;
+
+    left: 20px;
+
+    right: 20px;
+
+    top: 12px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: white;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 14px;
+
+}
+
+
+.camera-frame-top strong {
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    font-weight: 500;
+
+}
+
+
+/* FRAME BOTTOM */
+
+.camera-frame-bottom {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 14px;
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* DIFFERENT FRAME TEXT COLORS */
+
+.camera-frame.flower
+.camera-frame-top {
+
+    color: #fff;
+
+}
+
+
+.camera-frame.minimal
+.camera-frame-top {
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+
+.countdown {
+
+    position: absolute;
+
+    z-index: 7;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 100px;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 5px 25px
+        rgba(0,0,0,.4);
+
+    opacity: 0;
+
+    transform:
+        scale(.7);
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+
+}
+
+
+.countdown.show {
+
+    opacity: 1;
+
+    transform:
+        scale(1);
+
+}
+
+
+/* =========================================================
+   CAMERA TIP
+   ========================================================= */
+
+.camera-tip {
+
+    position: absolute;
+
+    z-index: 6;
+
+    bottom: 18px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    padding:
+        7px 12px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(0,0,0,.4);
+
+    color: white;
+
+    font-size: 9px;
+
+    white-space: nowrap;
+
+}
+
+
+.live-dot {
+
+    display: inline-block;
+
+    width: 5px;
+
+    height: 5px;
+
+    margin-right: 5px;
+
+    border-radius: 50%;
+
+    background: #75d493;
+
+}
+
+
+/* =========================================================
+   CAMERA BOTTOM
+   ========================================================= */
+
+.camera-bottom {
+
+    min-height: 83px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.camera-instruction {
+
+    width: 31%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.camera-instruction strong {
+
+    font-size: 12px;
+
+}
+
+
+.camera-instruction span {
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+.selected-frame-label {
+
+    width: 31%;
+
+    text-align: right;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+
+.selected-frame-label strong {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--ink);
+
+}
+
+
+/* =========================================================
+   SHUTTER
+   ========================================================= */
+
+.capture-btn {
+
+    width: 72px;
+
+    height: 72px;
+
+    padding: 5px;
+
+    border:
+        5px solid
+        #e6dfe3;
+
+    border-radius: 50%;
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+
+.capture-btn span {
+
+    width: 54px;
+
+    height: 54px;
+
+    display: block;
+
+    border-radius: 50%;
+
+    background:
+        var(--pink);
+
+}
+
+
+.capture-btn:hover {
+
+    transform:
+        scale(1.05);
+
+}
+
+
+.capture-btn:active {
+
+    transform:
+        scale(.96);
+
+}
+
+
+.capture-btn:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================================
+   RESULT
+   ========================================================= */
+
+.result-card {
+
+    padding: 32px;
+
+    background: var(--paper);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(73, 50, 60, .11);
+
+}
+
+
+.result-header {
+
+    margin-bottom: 22px;
+
+}
+
+
+.result-header h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 35px;
+
+    font-weight: 400;
+
+    margin-bottom: 5px;
+
+}
+
+
+.result-header > p:last-child {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* RESULT PHOTO */
+
+.result-photo-wrapper {
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background: #f5eff2;
+
+}
+
+
+#resultImage {
+
+    display: block;
+
+    width: auto;
+
+    max-width: 100%;
+
+    max-height: 65vh;
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 15px 35px
+        rgba(48, 34, 41, .14);
+
+}
+
+
+/* RESULT ACTION */
+
+.result-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+}
+
+
+.secondary-btn {
+
+    min-height: 51px;
+
+    padding:
+        0 21px;
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius: 13px;
+
+    background: white;
+
+    color: var(--ink);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.secondary-btn:hover {
+
+    background: var(--soft);
+
+}
+
+
+.secondary-btn span {
+
+    margin-right: 5px;
+
+}
+
+
+.result-note {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    color: #b1a5ac;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 10px;
+
+    font-style: italic;
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 720px) {
+
+    .app {
+
+        padding: 15px;
+
+    }
+
+
+    .home-card {
+
+        padding: 30px;
+
+    }
+
+
+    .frame-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .camera-instruction,
+    .selected-frame-label {
+
+        width: 28%;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .app {
+
+        padding: 8px;
+
+        align-items: flex-start;
+
+    }
+
+
+    .home-card {
+
+        min-height:
+            calc(100vh - 16px);
+
+        padding:
+            26px 20px;
+
+        border-radius: 23px;
+
+    }
+
+
+    .home-content h1 {
+
+        font-size: 44px;
+
+    }
+
+
+    .home-description {
+
+        font-size: 13px;
+
+    }
+
+
+    .home-footer {
+
+        flex-wrap: wrap;
+
+        gap: 9px;
+
+    }
+
+
+    .selection-card,
+    .camera-card,
+    .result-card {
+
+        padding: 17px;
+
+        border-radius: 22px;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: 28px;
+
+    }
+
+
+    .section-description {
+
+        margin-left: 57px;
+
+    }
+
+
+    .frame-grid {
+
+        gap: 8px;
+
+    }
+
+
+    .frame-preview {
+
+        height: 140px;
+
+    }
+
+
+    .frame-card > span {
+
+        font-size: 10px;
+
+    }
+
+
+    .camera-wrapper {
+
+        aspect-ratio: 3 / 4;
+
+    }
+
+
+    .camera-header h2 {
+
+        font-size: 25px;
+
+    }
+
+
+    .countdown {
+
+        font-size: 78px;
+
+    }
+
+
+    .camera-bottom {
+
+        justify-content: center;
+
+    }
+
+
+    .camera-instruction,
+    .selected-frame-label {
+
+        display: none;
+
+    }
+
+
+    .result-header h2 {
+
+        font-size: 29px;
+
+    }
+
+
+    .result-actions {
+
+        flex-direction: column;
+
+    }
+
+
+    .result-actions button {
+
+        width: 100%;
+
+        justify-content: center;
+
+    }
+
+}

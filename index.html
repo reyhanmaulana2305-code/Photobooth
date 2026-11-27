@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#f7f0f3"
+    >
+
+    <title>SnapMoment — Photo Booth</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<main class="app">
+
+
+    <!-- =====================================================
+         HOME
+         ===================================================== -->
+
+    <section
+        id="homeSection"
+        class="screen"
+    >
+
+        <div class="home-card">
+
+
+            <!-- BRAND -->
+
+            <header class="brand">
+
+                <div class="brand-logo">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    >
+
+                        <rect
+                            x="3"
+                            y="6"
+                            width="18"
+                            height="14"
+                            rx="3"
+                        />
+
+                        <circle
+                            cx="12"
+                            cy="13"
+                            r="4"
+                        />
+
+                        <path
+                            d="M8 6l1.2-2h5.6L16 6"
+                        />
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        SnapMoment
+                    </strong>
+
+                    <span>
+                        PHOTO BOOTH
+                    </span>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- HOME CONTENT -->
+
+            <div class="home-content">
+
+
+                <div class="home-decoration">
+
+                    <span class="deco-circle"></span>
+
+                    <span class="deco-star">
+                        ✦
+                    </span>
+
+                    <div class="mini-camera">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.4"
+                        >
+
+                            <rect
+                                x="3"
+                                y="7"
+                                width="18"
+                                height="13"
+                                rx="3"
+                            />
+
+                            <circle
+                                cx="12"
+                                cy="13.5"
+                                r="3.5"
+                            />
+
+                            <path
+                                d="M8 7l1-2h6l1 2"
+                            />
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+
+                <p class="eyebrow">
+                    CAPTURE THE MOMENT
+                </p>
+
+
+                <h1>
+
+                    Make memories
+
+                    <br>
+
+                    <em>
+                        worth keeping.
+                    </em>
+
+                </h1>
+
+
+                <p class="home-description">
+
+                    Pilih frame favoritmu, siapkan pose terbaik,
+                    lalu abadikan tiga momen kecil yang ingin
+                    kamu simpan.
+
+                </p>
+
+
+                <button
+                    id="startBtn"
+                    class="main-btn"
+                    type="button"
+                >
+
+                    <span>
+                        Mulai Foto
+                    </span>
+
+                    <b>
+                        →
+                    </b>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FOOTER -->
+
+            <footer class="home-footer">
+
+                <span>
+                    3 FOTO
+                </span>
+
+                <i></i>
+
+                <span>
+                    6 FRAME
+                </span>
+
+                <i></i>
+
+                <span>
+                    HD PHOTO
+                </span>
+
+            </footer>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FRAME SELECTION
+         ===================================================== -->
+
+    <section
+        id="frameSection"
+        class="screen hidden"
+    >
+
+        <div class="selection-card">
+
+
+            <div class="page-heading">
+
+                <button
+                    id="frameBackBtn"
+                    class="back-btn"
+                    type="button"
+                >
+                    ←
+                </button>
+
+
+                <div>
+
+                    <p class="eyebrow">
+                        STEP 01
+                    </p>
+
+                    <h2>
+                        Pilih frame
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <p class="section-description">
+
+                Pilih frame yang paling cocok
+                dengan cerita foto kamu.
+
+            </p>
+
+
+
+            <!-- FRAME GRID -->
+
+            <div
+                id="frameGrid"
+                class="frame-grid"
+            >
+
+
+                <!-- SWEET -->
+
+                <button
+                    class="frame-card selected"
+                    data-frame="sweet"
+                    type="button"
+                >
+
+                    <div class="frame-preview sweet-preview">
+
+                        <div class="preview-sparkle top">
+                            ✦
+                        </div>
+
+                        <div class="preview-sparkle bottom">
+                            ♡
+                        </div>
+
+                        <div class="preview-title">
+                            SWEET
+                        </div>
+
+                        <div class="preview-line"></div>
+
+                    </div>
+
+                    <span>
+                        Sweet Diary
+                    </span>
+
+                </button>
+
+
+
+                <!-- FLOWER -->
+
+                <button
+                    class="frame-card"
+                    data-frame="flower"
+                    type="button"
+                >
+
+                    <div class="frame-preview flower-preview">
+
+                        <div class="flower flower-a">
+                            ✿
+                        </div>
+
+                        <div class="flower flower-b">
+                            ❀
+                        </div>
+
+                        <div class="flower flower-c">
+                            ✿
+                        </div>
+
+                        <div class="preview-title">
+                            FLOWER DAY
+                        </div>
+
+                    </div>
+
+                    <span>
+                        Flower Day
+                    </span>
+
+                </button>
+
+
+
+                <!-- BUNNY -->
+
+                <button
+                    class="frame-card"
+                    data-frame="bunny"
+                    type="button"
+                >
+
+                    <div class="frame-preview bunny-preview">
+
+                        <div class="bunny-ear ear-left"></div>
+
+                        <div class="bunny-ear ear-right"></div>
+
+                        <div class="bunny-face">
+
+                            <span>
+                                •ᴗ•
+                            </span>
+
+                        </div>
+
+                        <div class="preview-title">
+                            BUNNY CLUB
+                        </div>
+
+                    </div>
+
+                    <span>
+                        Bunny Club
+                    </span>
+
+                </button>
+
+
+
+                <!-- KAWAII -->
+
+                <button
+                    class="frame-card"
+                    data-frame="kawaii"
+                    type="button"
+                >
+
+                    <div class="frame-preview kawaii-preview">
+
+                        <span class="shape s1">
+                            ★
+                        </span>
+
+                        <span class="shape s2">
+                            ✦
+                        </span>
+
+                        <span class="shape s3">
+                            ♡
+                        </span>
+
+                        <span class="shape s4">
+                            ★
+                        </span>
+
+                        <div class="preview-title">
+                            KAWAII
+                        </div>
+
+                    </div>
+
+                    <span>
+                        Kawaii Pop
+                    </span>
+
+                </button>
+
+
+
+                <!-- LOVE -->
+
+                <button
+                    class="frame-card"
+                    data-frame="love"
+                    type="button"
+                >
+
+                    <div class="frame-preview love-preview">
+
+                        <span class="love-heart h1">
+                            ♥
+                        </span>
+
+                        <span class="love-heart h2">
+                            ♡
+                        </span>
+
+                        <span class="love-heart h3">
+                            ♥
+                        </span>
+
+                        <div class="preview-title">
+                            LOVE LETTER
+                        </div>
+
+                    </div>
+
+                    <span>
+                        Love Letter
+                    </span>
+
+                </button>
+
+
+
+                <!-- MINIMAL -->
+
+                <button
+                    class="frame-card"
+                    data-frame="minimal"
+                    type="button"
+                >
+
+                    <div class="frame-preview minimal-preview">
+
+                        <div class="minimal-inner">
+
+                            <span>
+                                SNAP
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <span>
+                        Minimal Film
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+
+            <button
+                id="continueBtn"
+                class="main-btn full-btn"
+                type="button"
+            >
+
+                <span>
+                    Lanjut ke Kamera
+                </span>
+
+                <b>
+                    →
+                </b>
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CAMERA
+         ===================================================== -->
+
+    <section
+        id="cameraSection"
+        class="screen hidden"
+    >
+
+        <div class="camera-card">
+
+
+            <!-- CAMERA HEADER -->
+
+            <header class="camera-header">
+
+
+                <button
+                    id="cameraBackBtn"
+                    class="back-btn"
+                    type="button"
+                >
+                    ←
+                </button>
+
+
+                <div>
+
+                    <p class="eyebrow">
+                        STEP 02
+                    </p>
+
+                    <h2>
+                        Ready?
+                    </h2>
+
+                </div>
+
+
+                <div
+                    id="photoCounter"
+                    class="counter"
+                >
+                    0 / 3
+                </div>
+
+
+            </header>
+
+
+
+            <!-- CAMERA -->
+
+            <div class="camera-wrapper">
+
+
+                <video
+                    id="video"
+                    autoplay
+                    playsinline
+                    muted
+                ></video>
+
+
+                <!-- FRAME -->
+
+                <div
+                    id="cameraFrame"
+                    class="camera-frame sweet"
+                >
+
+                    <div class="camera-frame-top">
+                        <span>✦</span>
+                        <strong>SWEET DIARY</strong>
+                        <span>♡</span>
+                    </div>
+
+
+                    <div class="camera-frame-bottom">
+                        <span>
+                            made for little moments
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- COUNTDOWN -->
+
+                <div
+                    id="countdown"
+                    class="countdown"
+                ></div>
+
+
+                <!-- CAMERA GUIDE -->
+
+                <div class="camera-tip">
+
+                    <span class="live-dot"></span>
+
+                    Look at the camera
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CAMERA BOTTOM -->
+
+            <div class="camera-bottom">
+
+
+                <div class="camera-instruction">
+
+                    <strong
+                        id="captureInstruction"
+                    >
+                        Siap untuk foto pertama?
+                    </strong>
+
+                    <span>
+                        Tekan tombol kamera
+                        untuk memulai countdown.
+                    </span>
+
+                </div>
+
+
+
+                <!-- SHUTTER -->
+
+                <button
+                    id="captureBtn"
+                    class="capture-btn"
+                    type="button"
+                    aria-label="Ambil foto"
+                >
+
+                    <span></span>
+
+                </button>
+
+
+
+                <div class="selected-frame-label">
+
+                    Frame:
+
+                    <strong
+                        id="selectedFrameName"
+                    >
+                        Sweet Diary
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULT
+         ===================================================== -->
+
+    <section
+        id="resultSection"
+        class="screen hidden"
+    >
+
+        <div class="result-card">
+
+
+            <div class="result-header">
+
+                <p class="eyebrow">
+                    YOUR MOMENT
+                </p>
+
+                <h2>
+                    Look at you. ✦
+                </h2>
+
+                <p>
+                    Tiga momen, satu cerita.
+                </p>
+
+            </div>
+
+
+
+            <!-- RESULT -->
+
+            <div class="result-photo-wrapper">
+
+                <img
+                    id="resultImage"
+                    src=""
+                    alt="Hasil photo booth"
+                >
+
+            </div>
+
+
+
+            <!-- ACTION -->
+
+            <div class="result-actions">
+
+
+                <button
+                    id="retakeBtn"
+                    class="secondary-btn"
+                    type="button"
+                >
+
+                    <span>
+                        ↻
+                    </span>
+
+                    Foto Lagi
+
+                </button>
+
+
+                <button
+                    id="downloadBtn"
+                    class="main-btn"
+                    type="button"
+                >
+
+                    <span>
+                        Download Foto
+                    </span>
+
+                    <b>
+                        ↓
+                    </b>
+
+                </button>
+
+
+            </div>
+
+
+            <p class="result-note">
+
+                SnapMoment · made for little moments
+
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- CANVAS -->
+
+<canvas
+    id="canvas"
+    hidden
+></canvas>
+
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
